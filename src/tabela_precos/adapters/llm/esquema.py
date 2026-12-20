@@ -58,9 +58,7 @@ Regras:
 4. Transcreva o preço exatamente como impresso; não corrija valores suspeitos, apenas reduza a confiança.
 5. Não aplique erratas aos itens: devolva-as em correcoes.
 6. Ignore cabeçalhos, rodapés, condições gerais e textos institucionais.
-7. Uma tabela pode continuar de uma página para outra sem repetir o cabeçalho.
-8. Em variacao entra só o que muda entre as linhas do mesmo produto. Atributo único do produto
-   (ex.: medidas iguais para todos os acabamentos) não entra em variacao: vai em observacao."""
+7. Uma tabela pode continuar de uma página para outra sem repetir o cabeçalho."""
 
 
 def mensagem_usuario(pagina: Pagina, com_texto: bool) -> str:

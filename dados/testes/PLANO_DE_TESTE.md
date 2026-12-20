@@ -45,3 +45,13 @@ Ferramenta: `python avaliar.py <gabarito.csv> <extraida.xlsx> [--detalhe]`.
 | teste8 | Prova | 0% | 8 | 3 | 0/0 | 0% |
 
 Leitura: a heurística atual vai bem nos layouts para os quais foi pensada e cai nos novos. Esse é o ponto de partida que o código profissional e o benchmark de motores precisam superar.
+
+## Registro de rodadas com LLM
+- **Rodada 1 (20/12):** Claude, OpenAI e DeepSeek com 100% na prova. Únicos erros: teste2, medidas do produto
+  ("Ø30 x 25") dentro da variação.
+- **Rodada 2 (20/12):** acrescentada ao prompt a "regra 8" (atributo único do produto sai da variação). Corrigiu o
+  teste2, mas a prova caiu para 67–86%: os modelos passaram a cortar atributos que o gabarito mantém (ex.: teste1).
+  **Ajuste de prompt feito em cima de um caso de desenvolvimento piorou a prova (sobreajuste).** Regra 8 revertida.
+- **Questão de especificação em aberto:** o que entra em "variação" (dimensões do produto entram ou não?) é decisão
+  do time de Cadastro/ERP, a levantar no discovery. Até lá, o gabarito segue a hipótese 1: entram os atributos que
+  aparecem como colunas da linha vendável (cor, tamanho, acabamento, grade, formato).
