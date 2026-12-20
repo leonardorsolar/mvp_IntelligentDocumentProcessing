@@ -17,6 +17,7 @@ COLUNAS: list[tuple[str, int]] = [
     ("Variação", 34),
     ("Preço (R$)", 13),
     ("Status", 13),
+    ("Medidas", 18),
     ("Observação", 36),
     ("Revisar?", 9),
     ("Motivos", 70),
@@ -36,6 +37,7 @@ def _linha(it: ItemPreco) -> list[object]:
         it.variacao,
         float(it.preco) if it.preco is not None else None,
         str(it.status),
+        it.medidas,
         it.observacao,
         "Sim" if precisa_revisao(it) else "Não",
         " | ".join(f"{a.regra}: {a.mensagem}" for a in it.alertas),
@@ -58,7 +60,9 @@ def _aba(ws: Worksheet, itens: list[ItemPreco]) -> None:
             for cel in ws[ws.max_row]:
                 cel.fill = AMARELO
         ws.cell(row=ws.max_row, column=4).number_format = "#,##0.00"
-        ws.cell(row=ws.max_row, column=8).alignment = Alignment(wrap_text=True, vertical="top")
+        ws.cell(row=ws.max_row, column=COLUNAS.index(("Motivos", 70)) + 1).alignment = Alignment(
+            wrap_text=True, vertical="top"
+        )
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
 

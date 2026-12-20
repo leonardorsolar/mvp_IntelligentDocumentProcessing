@@ -56,6 +56,7 @@ class EstruturadorHeuristico:
             variacao=" · ".join(partes),
             preco=leitura.valor if leitura else None,
             status=status,
+            medidas=it.medidas or "",
             preco_impresso=it.preco_impresso,
             pagina=pagina,
             origem="heuristica",

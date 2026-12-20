@@ -49,6 +49,8 @@ SAIDA = {
     ],
     "notas": [],
 }
+for _linha in SAIDA["itens"]:  # type: ignore[attr-defined]
+    _linha.setdefault("medidas", "")
 PAGINA = Pagina(2, 595, 842, TipoPagina.DIGITAL, texto="JAT-02 ... 1.389,00")
 
 
@@ -158,3 +160,40 @@ def test_gemini_pede_json_no_esquema_e_mede_tokens() -> None:
     assert cli.kwargs["config"].response_schema is SaidaLLM
     assert len(cli.kwargs["contents"]) == 2  # imagem + texto
     assert (r.uso[0].tokens_entrada, r.uso[0].tokens_saida) == (1000, 200)
+
+
+class Erro503(Exception):
+    code = 503
+
+
+def test_retentativa_em_erro_transitorio_e_desiste_em_erro_definitivo() -> None:
+    chamadas = {"n": 0}
+
+    class Instavel(AnthropicFalso):
+        def _parse(self, **kwargs: Any) -> Any:
+            chamadas["n"] += 1
+            if chamadas["n"] < 3:
+                raise Erro503("high demand")
+            return super()._parse(**kwargs)
+
+    m = MotorClaude(cliente=Instavel())
+    m.espera_inicial = 0
+    assert len(m.estruturar(PAGINA).tabela.itens) == 2 and chamadas["n"] == 3
+
+    class Definitivo(AnthropicFalso):
+        def _parse(self, **kwargs: Any) -> Any:
+            chamadas["n"] += 1
+            raise ValueError("chave inválida")
+
+    chamadas["n"] = 0
+    m = MotorClaude(cliente=Definitivo())
+    m.espera_inicial = 0
+    with pytest.raises(ValueError):
+        m.estruturar(PAGINA)
+    assert chamadas["n"] == 1
+
+
+def test_medidas_tem_campo_proprio() -> None:
+    dados = {**SAIDA, "itens": [{**SAIDA["itens"][0], "medidas": "220 × 95 × 80"}]}  # type: ignore[dict-item]
+    t = para_dominio(SaidaLLM.model_validate(dados), pagina=2, origem="x")
+    assert t.itens[0].medidas == "220 × 95 × 80" and t.itens[0].variacao == "3 lugares · Grade 2"

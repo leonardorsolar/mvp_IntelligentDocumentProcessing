@@ -44,6 +44,7 @@ class ItemPreco(BaseModel):
     preco: Decimal | None = Field(default=None, ge=0, decimal_places=2)
     status: Status = Status.ATIVO
     observacao: str = ""
+    medidas: str = Field(default="", description="Dimensões do produto, quando não são opção de compra")
     preco_impresso: str = Field(default="", description="Texto exatamente como estava no PDF")
     pagina: int = Field(default=0, ge=0)
     origem: str = Field(default="", description="Motor/caminho que produziu a linha")

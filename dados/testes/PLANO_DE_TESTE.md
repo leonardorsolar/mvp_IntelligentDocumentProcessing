@@ -55,3 +55,9 @@ Leitura: a heurística atual vai bem nos layouts para os quais foi pensada e cai
 - **Questão de especificação em aberto:** o que entra em "variação" (dimensões do produto entram ou não?) é decisão
   do time de Cadastro/ERP, a levantar no discovery. Até lá, o gabarito segue a hipótese 1: entram os atributos que
   aparecem como colunas da linha vendável (cor, tamanho, acabamento, grade, formato).
+- **Rodada 3 (20/12, com o exemplo da empresa):** Claude, OpenAI e DeepSeek: 97% na prova e **9/9 armadilhas**.
+  Quase todos os erros de desenvolvimento são o mesmo padrão nos 4 modelos: medidas do produto dentro da variação
+  (exemplo: '2 lugares · 180 × 95 × 80 · Grade 1'). Os modelos concordam entre si e discordam do gabarito: o
+  esquema não tinha lugar para as medidas. **Correção de esquema, não de prompt:** campo próprio `medidas`
+  (havia coluna "Medidas" no protótipo v1). Também: valores sem o nome da coluna ("Cor: Areia"), e retentativa
+  com espera exponencial para 429/5xx (Gemini falhou 5 de 8 casos com 503).
