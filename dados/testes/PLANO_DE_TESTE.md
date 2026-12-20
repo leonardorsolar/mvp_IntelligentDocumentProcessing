@@ -61,3 +61,13 @@ Leitura: a heurística atual vai bem nos layouts para os quais foi pensada e cai
   esquema não tinha lugar para as medidas. **Correção de esquema, não de prompt:** campo próprio `medidas`
   (havia coluna "Medidas" no protótipo v1). Também: valores sem o nome da coluna ("Cor: Areia"), e retentativa
   com espera exponencial para 429/5xx (Gemini falhou 5 de 8 casos com 503).
+- **Rodada 4 (20/12):** com o campo `medidas`, a prova caiu de novo (Claude 90,9%, OpenAI 81,8%, DeepSeek 77,3%).
+  Os modelos passaram a tirar da variação medidas que SÃO opção de compra (BAS-180 "180 × 90 × 76 cm"; racks do
+  teste8) e a tratar "Módulo chaise" como produto. **Conclusão: cada regra só desloca o erro, porque a fronteira
+  variação × medidas × produto é ambígua no negócio, não no modelo.** Campo `medidas` retirado do esquema do LLM;
+  esquema congelado na versão da rodada 3 (melhor prova medida: 97%). A definição vai para o discovery.
+- **Risco novo observado:** DeepSeek deslocou preços entre grades no PER-01 (cada preço na grade vizinha). A
+  sequência continua crescente, então R03 não pega: erro de preço silencioso. Mitigação proposta: conferência
+  cruzada entre dois extratores (divergência de preço → revisão).
+- **Contaminação da prova:** a prova foi consultada em 4 rodadas. Antes da apresentação, criar 3 PDFs de prova
+  novos, nunca vistos, para a medição final.

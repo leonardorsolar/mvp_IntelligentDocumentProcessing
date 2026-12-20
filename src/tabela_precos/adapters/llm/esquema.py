@@ -22,15 +22,8 @@ class LinhaLLM(BaseModel):
     produto: str = Field(description="Nome do produto, sem o código")
     variacao: str = Field(
         description=(
-            "Opções de compra que diferenciam esta linha (cor, tamanho, formato, acabamento, grade, configuração), "
-            "separadas por ' · ', na ordem do documento. Só os valores, como impressos, sem o nome da coluna "
-            "(ex.: 'Areia · 45x45', não 'Cor: Areia')."
-        )
-    )
-    medidas: str = Field(
-        description=(
-            "Dimensões físicas do produto (ex.: '180 × 95 × 80', 'Ø30 x 25') quando aparecem como informação do "
-            "produto, e não como opção de compra; vazio se não houver"
+            "Tudo que diferencia esta linha: tamanho, cor, acabamento, grade... separado por ' · '. "
+            "Só os valores, como impressos, sem o nome da coluna (ex.: 'Areia · 45x45', não 'Cor: Areia')."
         )
     )
     preco_texto: str = Field(
@@ -99,7 +92,6 @@ def para_dominio(saida: SaidaLLM, pagina: int, origem: str) -> TabelaExtraida:
                 preco=leitura.valor,
                 status=leitura.status,
                 observacao=linha.observacao.strip(),
-                medidas=linha.medidas.strip(),
                 preco_impresso=linha.preco_texto,
                 pagina=pagina,
                 origem=origem,

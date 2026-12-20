@@ -49,8 +49,6 @@ SAIDA = {
     ],
     "notas": [],
 }
-for _linha in SAIDA["itens"]:  # type: ignore[attr-defined]
-    _linha.setdefault("medidas", "")
 PAGINA = Pagina(2, 595, 842, TipoPagina.DIGITAL, texto="JAT-02 ... 1.389,00")
 
 
@@ -191,9 +189,3 @@ def test_retentativa_em_erro_transitorio_e_desiste_em_erro_definitivo() -> None:
     with pytest.raises(ValueError):
         m.estruturar(PAGINA)
     assert chamadas["n"] == 1
-
-
-def test_medidas_tem_campo_proprio() -> None:
-    dados = {**SAIDA, "itens": [{**SAIDA["itens"][0], "medidas": "220 × 95 × 80"}]}  # type: ignore[dict-item]
-    t = para_dominio(SaidaLLM.model_validate(dados), pagina=2, origem="x")
-    assert t.itens[0].medidas == "220 × 95 × 80" and t.itens[0].variacao == "3 lugares · Grade 2"
