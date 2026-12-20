@@ -13,7 +13,7 @@ motores:
     preco: {entrada: 2.00, saida: 10.00}
   gemini:
     tipo: gemini
-    modelo: gemini-2.5-pro        # conferir o modelo atual no Google AI Studio
+    modelo: gemini-3.8-flash      # 2.5-pro foi descontinuado para contas novas (erro 404 em 20/12/2026)
     preco: {entrada: 1.25, saida: 10.00}
   openai:
     tipo: openai_compativel
@@ -25,6 +25,7 @@ motores:
     modelo: grok-4                # conferir o modelo atual
     base_url: https://api.x.ai/v1
     variavel_chave: XAI_API_KEY
+    json_schema_estrito: false    # 400 com json_schema em 20/12/2026: usa modo JSON simples
     preco: {entrada: 3.00, saida: 15.00}
   deepseek:
     tipo: openai_compativel

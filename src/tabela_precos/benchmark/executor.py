@@ -123,6 +123,15 @@ def executar(
                 rc.casos.append(ResultadoCaso(caso, avaliacao, res.custo_usd, segundos))
             except Exception as e:
                 log.warning("%s falhou em %s: %s", nome, caso.nome, e)
-                rc.casos.append(ResultadoCaso(caso, erro=str(e)))
+                rc.casos.append(ResultadoCaso(caso, erro=_descrever(e)))
         saida.append(rc)
     return saida
+
+
+def _descrever(e: Exception) -> str:
+    """Mensagem do erro com o corpo da resposta da API, quando houver (ex.: motivo de um HTTP 400)."""
+    corpo = getattr(e, "body", None) or getattr(e, "message", None)
+    texto = f"{type(e).__name__}: {e}"
+    if corpo and str(corpo) not in texto:
+        texto += f" | {corpo}"
+    return texto[:500]
