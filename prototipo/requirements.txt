@@ -1,0 +1,6 @@
+pdfplumber>=0.11
+openpyxl>=3.1
+pypdfium2>=4
+rapidocr-onnxruntime>=1.2
+# opcional, para ler páginas escaneadas com LLM em vez de OCR local:
+# anthropic>=0.40

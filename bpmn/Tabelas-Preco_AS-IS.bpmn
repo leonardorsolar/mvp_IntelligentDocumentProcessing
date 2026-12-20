@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="Defs_Process_Precos_AsIs" targetNamespace="http://aes/novoambiente/bpmn">
+  <bpmn:collaboration id="Collab_Process_Precos_AsIs">
+    <bpmn:participant id="Pool_Process_Precos_AsIs" name="Novo Ambiente" processRef="Process_Precos_AsIs"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Precos_AsIs" name="Atualização de tabelas de preço de fornecedores (como é hoje, hipótese)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Process_Precos_AsIs">
+      <bpmn:lane id="L_for" name="Fornecedor">
+        <bpmn:flowNodeRef>S</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_com" name="Compras">
+        <bpmn:flowNodeRef>T2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T9</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_cad" name="Cadastro (quem digita)">
+        <bpmn:flowNodeRef>T3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T8</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_conf" name="Conferência / precificação">
+        <bpmn:flowNodeRef>T7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L_erp" name="ERP (sistema de preços)">
+        <bpmn:flowNodeRef>T10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S" name="Nova tabela publicada"/>
+    <bpmn:task id="T1" name="Enviar tabela em PDF por e-mail"><bpmn:documentation>Cada fornecedor usa um layout próprio; alguns PDFs são escaneados.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T2" name="Receber e-mail e repassar ao cadastro"><bpmn:documentation>Dor provável: a caixa de e-mail funciona como fila, sem controle de prazo nem de status.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T3" name="Abrir PDF e entender o layout"><bpmn:documentation>Dor: cada fornecedor num formato; grades de tecido, listas com pontilhado, páginas escaneadas.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T4" name="Ler condições, errata e promoções"><bpmn:documentation>Dor: regras que mudam o preço ficam no rodapé ou em outra página (errata, promoção com prazo, sai de linha).</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T5" name="Achar o produto no ERP (código do fornecedor x interno)"><bpmn:documentation>Dor provável: de-para de códigos feito de cabeça ou em planilha paralela.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T6" name="Digitar preço por preço"><bpmn:documentation>Dor: trabalho repetitivo, sujeito a erro de digitação. Exemplo: 1.389,00 no lugar de 13.890,00.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T7" name="Conferir digitado x PDF"><bpmn:documentation>Dor provável: conferência linha a linha, lenta, sem foco no que é arriscado.</bpmn:documentation></bpmn:task>
+    <bpmn:exclusiveGateway id="G1" name="Resultado?"/>
+    <bpmn:task id="T8" name="Corrigir digitação"/>
+    <bpmn:task id="T9" name="Tirar dúvida com o fornecedor"><bpmn:documentation>Dor provável: preço estranho ou 'sob consulta' trava a tabela até o fornecedor responder.</bpmn:documentation></bpmn:task>
+    <bpmn:task id="T10" name="Atualizar tabela de preços"/>
+    <bpmn:endEvent id="End" name="Preços vigentes no sistema"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_1" sourceRef="S" targetRef="T1"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_2" sourceRef="T1" targetRef="T2"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_3" sourceRef="T2" targetRef="T3"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_4" sourceRef="T3" targetRef="T4"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_5" sourceRef="T4" targetRef="T5"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_6" sourceRef="T5" targetRef="T6"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_7" sourceRef="T6" targetRef="T7"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_8" sourceRef="T7" targetRef="G1"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_9" sourceRef="G1" targetRef="T8" name="Erro de digitação"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_10" sourceRef="T8" targetRef="T7"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_11" sourceRef="G1" targetRef="T9" name="Dúvida no PDF"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_12" sourceRef="T9" targetRef="T8"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_13" sourceRef="G1" targetRef="T10" name="OK"/>
+    <bpmn:sequenceFlow id="Flow_Process_Precos_AsIs_14" sourceRef="T10" targetRef="End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_Precos_AsIs">
+    <bpmndi:BPMNPlane id="Plane_Process_Precos_AsIs" bpmnElement="Collab_Process_Precos_AsIs">
+      <bpmndi:BPMNShape id="Pool_Process_Precos_AsIs_di" bpmnElement="Pool_Process_Precos_AsIs" isHorizontal="true"><dc:Bounds x="20" y="20" width="1840" height="690"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_for_di" bpmnElement="L_for" isHorizontal="true"><dc:Bounds x="50" y="20" width="1810" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_com_di" bpmnElement="L_com" isHorizontal="true"><dc:Bounds x="50" y="140" width="1810" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_cad_di" bpmnElement="L_cad" isHorizontal="true"><dc:Bounds x="50" y="290" width="1810" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_conf_di" bpmnElement="L_conf" isHorizontal="true"><dc:Bounds x="50" y="440" width="1810" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L_erp_di" bpmnElement="L_erp" isHorizontal="true"><dc:Bounds x="50" y="590" width="1810" height="120"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="182" y="62" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1"><dc:Bounds x="285" y="40" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2" bioc:stroke="#854F0B" bioc:fill="#FAEEDA"><dc:Bounds x="425" y="175" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB"><dc:Bounds x="565" y="325" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T4_di" bpmnElement="T4" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB"><dc:Bounds x="705" y="325" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T5_di" bpmnElement="T5" bioc:stroke="#854F0B" bioc:fill="#FAEEDA"><dc:Bounds x="845" y="325" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T6_di" bpmnElement="T6" bioc:stroke="#A32D2D" bioc:fill="#FCEBEB"><dc:Bounds x="985" y="325" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T7_di" bpmnElement="T7" bioc:stroke="#854F0B" bioc:fill="#FAEEDA"><dc:Bounds x="1125" y="475" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="1295" y="490" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1285" y="543" width="70" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T8_di" bpmnElement="T8"><dc:Bounds x="1125" y="325" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T9_di" bpmnElement="T9" bioc:stroke="#854F0B" bioc:fill="#FAEEDA"><dc:Bounds x="1405" y="175" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T10_di" bpmnElement="T10"><dc:Bounds x="1545" y="610" width="110" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End"><dc:Bounds x="1722" y="632" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_1_di" bpmnElement="Flow_Process_Precos_AsIs_1"><di:waypoint x="218" y="80"/><di:waypoint x="285" y="80"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_2_di" bpmnElement="Flow_Process_Precos_AsIs_2"><di:waypoint x="395" y="80"/><di:waypoint x="410" y="80"/><di:waypoint x="410" y="215"/><di:waypoint x="425" y="215"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_3_di" bpmnElement="Flow_Process_Precos_AsIs_3"><di:waypoint x="535" y="215"/><di:waypoint x="550" y="215"/><di:waypoint x="550" y="365"/><di:waypoint x="565" y="365"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_4_di" bpmnElement="Flow_Process_Precos_AsIs_4"><di:waypoint x="675" y="365"/><di:waypoint x="705" y="365"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_5_di" bpmnElement="Flow_Process_Precos_AsIs_5"><di:waypoint x="815" y="365"/><di:waypoint x="845" y="365"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_6_di" bpmnElement="Flow_Process_Precos_AsIs_6"><di:waypoint x="955" y="365"/><di:waypoint x="985" y="365"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_7_di" bpmnElement="Flow_Process_Precos_AsIs_7"><di:waypoint x="1095" y="365"/><di:waypoint x="1110" y="365"/><di:waypoint x="1110" y="515"/><di:waypoint x="1125" y="515"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_8_di" bpmnElement="Flow_Process_Precos_AsIs_8"><di:waypoint x="1235" y="515"/><di:waypoint x="1295" y="515"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_9_di" bpmnElement="Flow_Process_Precos_AsIs_9"><di:waypoint x="1320" y="490"/><di:waypoint x="1320" y="365"/><di:waypoint x="1235" y="365"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_10_di" bpmnElement="Flow_Process_Precos_AsIs_10"><di:waypoint x="1180" y="405"/><di:waypoint x="1180" y="475"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_11_di" bpmnElement="Flow_Process_Precos_AsIs_11"><di:waypoint x="1345" y="515"/><di:waypoint x="1460" y="515"/><di:waypoint x="1460" y="255"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_12_di" bpmnElement="Flow_Process_Precos_AsIs_12"><di:waypoint x="1405" y="215"/><di:waypoint x="1180" y="215"/><di:waypoint x="1180" y="325"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_13_di" bpmnElement="Flow_Process_Precos_AsIs_13"><di:waypoint x="1320" y="540"/><di:waypoint x="1320" y="650"/><di:waypoint x="1545" y="650"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Process_Precos_AsIs_14_di" bpmnElement="Flow_Process_Precos_AsIs_14"><di:waypoint x="1655" y="650"/><di:waypoint x="1722" y="650"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
