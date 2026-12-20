@@ -30,11 +30,7 @@ class LeitorPdfplumber:
                     for w in pg.extract_words(extra_attrs=["fontname", "size"])
                 )
                 texto = pg.extract_text() or ""
-                tipo = (
-                    TipoPagina.DIGITAL
-                    if len(texto.strip()) >= MIN_CARACTERES_DIGITAL
-                    else TipoPagina.ESCANEADA
-                )
+                tipo = TipoPagina.DIGITAL if len(texto.strip()) >= MIN_CARACTERES_DIGITAL else TipoPagina.ESCANEADA
                 out.append(Pagina(n, float(pg.width), float(pg.height), tipo, palavras, texto))
         return out
 

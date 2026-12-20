@@ -49,12 +49,15 @@ class ProcessarTabela:
         extrator_direto: ExtratorDireto | None = None,
         caminho: Caminho = Caminho.AUTO,
         contexto: Contexto | None = None,
+        tolerar_falhas: bool = True,
     ) -> None:
         self.leitor = leitor
         self.estruturador = estruturador
         self.extrator_direto = extrator_direto
         self.caminho = caminho
         self.contexto = contexto or Contexto()
+        # produção: página com falha vira pendência para o revisor; benchmark: a falha é do motor
+        self.tolerar_falhas = tolerar_falhas
 
     def executar(self, pdf: str) -> Resultado:
         final = TabelaExtraida()
@@ -69,6 +72,8 @@ class ProcessarTabela:
                 else:
                     r = self.estruturador.estruturar(pagina)
             except Exception as erro:  # uma página com falha não derruba a tabela: vira pendência
+                if not self.tolerar_falhas:
+                    raise
                 log.exception("Falha na página %s", pagina.numero)
                 registro.append(f"Página {pagina.numero}: falha na extração ({erro}); revisar à mão")
                 final.itens.append(_pendencia(pagina, str(erro)))

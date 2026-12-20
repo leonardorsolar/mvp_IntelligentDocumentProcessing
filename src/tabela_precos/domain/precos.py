@@ -44,11 +44,7 @@ def ler_preco(texto: str) -> LeituraPreco:
         valor = Decimal(t.replace(".", "")).quantize(Decimal("0.01"))
         return LeituraPreco(
             valor,
-            alertas=[
-                Alerta(
-                    regra="P02", mensagem=f"Preço impresso sem centavos ('{bruto}'): conferir se é R$ {t},00"
-                )
-            ],
+            alertas=[Alerta(regra="P02", mensagem=f"Preço impresso sem centavos ('{bruto}'): conferir se é R$ {t},00")],
         )
     if len(varios := _VARIOS.findall(t)) > 1:
         ultimo = ler_preco(varios[-1])
@@ -56,9 +52,7 @@ def ler_preco(texto: str) -> LeituraPreco:
             ultimo.valor,
             alertas=[
                 *ultimo.alertas,
-                Alerta(
-                    regra="P04", mensagem=f"Mais de um preço impresso ('{bruto}'): usado o último, conferir"
-                ),
+                Alerta(regra="P04", mensagem=f"Mais de um preço impresso ('{bruto}'): usado o último, conferir"),
             ],
         )
     if _INTEIRO.fullmatch(t):

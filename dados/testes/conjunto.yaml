@@ -1,0 +1,10 @@
+# Conjunto de teste (PLANO_DE_TESTE.md). "prova" = PDFs guardados: não ajustar código olhando os erros deles.
+casos:
+  - {nome: exemplo-p1a4, pdf: privado/exemplo_p1a4.pdf, gabarito: privado/exemplo_p1a4_gabarito.csv, conjunto: desenvolvimento, paginas: 4}
+  - {nome: teste1, pdf: teste1_textil_serra_azul.pdf, gabarito: teste1_gabarito.csv, conjunto: desenvolvimento}
+  - {nome: teste2, pdf: teste2_luminarias_farol.pdf, gabarito: teste2_gabarito.csv, conjunto: desenvolvimento}
+  - {nome: teste4, pdf: teste4_cadeiras_orla.pdf, gabarito: teste4_gabarito.csv, conjunto: desenvolvimento}
+  - {nome: teste6, pdf: teste6_revestimentos_pedra_alta.pdf, gabarito: teste6_gabarito.csv, conjunto: desenvolvimento}
+  - {nome: teste5, pdf: teste5_utilidades_ponte.pdf, gabarito: teste5_gabarito.csv, conjunto: prova}
+  - {nome: teste7, pdf: teste7_colchoes_nuvem.pdf, gabarito: teste7_gabarito.csv, conjunto: prova}
+  - {nome: teste8, pdf: teste8_estantes_cedro.pdf, gabarito: teste8_gabarito.csv, conjunto: prova, paginas: 2}

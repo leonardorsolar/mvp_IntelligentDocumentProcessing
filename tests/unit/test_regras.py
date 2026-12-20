@@ -36,9 +36,7 @@ def test_r01_sob_consulta_e_preco_nao_lido() -> None:
 
 def test_r02_pega_erro_de_casa_decimal_com_sugestao() -> None:
     # teste 2: LF-11 Branco impresso 56,00 entre 610 e 560
-    t = TabelaExtraida(
-        itens=[item("LF-11", v, p) for v, p in [("Latão", "610"), ("Preto", "560"), ("Branco", "56")]]
-    )
+    t = TabelaExtraida(itens=[item("LF-11", v, p) for v, p in [("Latão", "610"), ("Preto", "560"), ("Branco", "56")]])
     ForaDoPadraoDoProduto().aplicar(t, Contexto())
     assert regras_de(t.itens[2]) == ["R02"]
     assert t.itens[2].alertas[0].sugestao == Decimal("560")
@@ -97,9 +95,7 @@ def test_r06_nota_cita_codigo() -> None:
 
 
 def test_r07_tabela_anterior() -> None:
-    t = TabelaExtraida(
-        itens=[item("A", "1", "120", "P"), item("A", "2", "105", "P"), item("B", "1", "50", "Q")]
-    )
+    t = TabelaExtraida(itens=[item("A", "1", "120", "P"), item("A", "2", "105", "P"), item("B", "1", "50", "Q")])
     anterior = {("A", "p", "1"): Decimal("100"), ("A", "p", "2"): Decimal("100")}
     VariacaoSobreTabelaAnterior().aplicar(t, Contexto(tabela_anterior=anterior))
     assert regras_de(t.itens[0]) == ["R07"] and precisa_revisao(t.itens[0])

@@ -41,9 +41,7 @@ class EstruturadorHeuristico:
         )
         itens = [self._item(it, pagina.numero) for it in doc.itens]
         correcoes, notas = interpretar_notas(doc.correcoes)
-        return ResultadoPagina(
-            TabelaExtraida(itens=itens, correcoes=correcoes, notas=notas), [Uso(self.nome)]
-        )
+        return ResultadoPagina(TabelaExtraida(itens=itens, correcoes=correcoes, notas=notas), [Uso(self.nome)])
 
     @staticmethod
     def _item(it: legado.Item, pagina: int) -> ItemPreco:

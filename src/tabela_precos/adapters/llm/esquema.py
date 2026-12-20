@@ -36,9 +36,7 @@ class CorrecaoLLM(BaseModel):
     codigo: str
     variacao_contem: str = Field(description="Trecho da variação afetada; vazio = todas as linhas do código")
     tipo: Literal["novo preço", "sai de linha", "promoção"]
-    preco_texto: str = Field(
-        description="Novo preço ou preço promocional, como impresso; vazio se não houver"
-    )
+    preco_texto: str = Field(description="Novo preço ou preço promocional, como impresso; vazio se não houver")
     data: str = Field(description="Data no formato DD/MM/AAAA; vazio se não houver")
     preco_apos_texto: str = Field(description="Preço que volta a valer após a promoção; vazio se não houver")
     texto_original: str
@@ -67,8 +65,7 @@ def mensagem_usuario(pagina: Pagina, com_texto: bool) -> str:
     base = f"Página {pagina.numero} da tabela de preços."
     if com_texto and pagina.texto.strip():
         base += (
-            "\nTexto extraído do PDF (use para conferir números; a fonte da verdade é o documento):\n"
-            + pagina.texto
+            "\nTexto extraído do PDF (use para conferir números; a fonte da verdade é o documento):\n" + pagina.texto
         )
     return base
 

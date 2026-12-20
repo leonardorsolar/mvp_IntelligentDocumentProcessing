@@ -33,9 +33,7 @@ class MotorFalso:
         self.chamadas.append(pagina.numero)
         if pagina.numero == self.falha_em:
             raise RuntimeError("tempo esgotado")
-        return ResultadoPagina(
-            self.por_pagina.get(pagina.numero, TabelaExtraida()), [Uso(self.nome, custo_usd=0.01)]
-        )
+        return ResultadoPagina(self.por_pagina.get(pagina.numero, TabelaExtraida()), [Uso(self.nome, custo_usd=0.01)])
 
     def estruturar(self, pagina: Pagina) -> ResultadoPagina:
         return self._r(pagina)
@@ -76,14 +74,10 @@ def test_errata_de_outra_pagina_e_aplicada_e_custo_somado() -> None:
     pag1 = TabelaExtraida(itens=[it("CAM-01", "Poltrona", "Couro", "7490")])
     pag2 = TabelaExtraida(
         correcoes=[
-            Correcao(
-                codigo="CAM-01", variacao_contem="couro", tipo=TipoCorrecao.NOVO_PRECO, preco=Decimal("7940")
-            )
+            Correcao(codigo="CAM-01", variacao_contem="couro", tipo=TipoCorrecao.NOVO_PRECO, preco=Decimal("7940"))
         ]
     )
-    r = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1, 2: pag2})).executar(
-        "x"
-    )
+    r = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1, 2: pag2})).executar("x")
     assert r.tabela.itens[0].preco == Decimal("7940")
     assert r.roteamento.para_revisar == r.tabela.itens
     assert r.custo_usd == pytest.approx(0.02)
@@ -92,17 +86,19 @@ def test_errata_de_outra_pagina_e_aplicada_e_custo_somado() -> None:
 def test_continuacao_herda_produto_da_pagina_anterior() -> None:
     pag1 = TabelaExtraida(itens=[it("IPE-01", "Sofá Ipê", "Grade 1", "100")])
     pag2 = TabelaExtraida(itens=[it("IPE-03", "", "Grade 1", "90"), it("MAR-01", "Mesa", "Única", "50")])
-    r = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1, 2: pag2})).executar(
-        "x"
-    )
+    r = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1, 2: pag2})).executar("x")
     assert [i.produto for i in r.tabela.itens] == ["Sofá Ipê", "Sofá Ipê", "Mesa"]
 
 
 def test_falha_numa_pagina_vira_pendencia_e_nao_derruba_a_tabela() -> None:
     pag1 = TabelaExtraida(itens=[it("A-01", "Cadeira", "Única", "100")])
-    r = ProcessarTabela(
-        LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1}, falha_em=2)
-    ).executar("x")
+    r = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL] * 2), MotorFalso("t", {1: pag1}, falha_em=2)).executar("x")
     assert len(r.tabela.itens) == 2
     assert r.tabela.itens[1].alertas[0].regra == "X01"
     assert "falha" in r.log[-1]
+
+
+def test_no_benchmark_a_falha_e_propagada() -> None:
+    p = ProcessarTabela(LeitorFalso([TipoPagina.DIGITAL]), MotorFalso("t", {}, falha_em=1), tolerar_falhas=False)
+    with pytest.raises(RuntimeError):
+        p.executar("x")

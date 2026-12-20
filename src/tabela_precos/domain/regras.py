@@ -206,8 +206,7 @@ class VariacaoSobreTabelaAnterior:
                 _alerta(
                     it,
                     self.codigo,
-                    f"Variação de {float(it.preco / ant) - 1:+.0%} sobre a tabela anterior "
-                    f"({formatar_brl(ant)})",
+                    f"Variação de {float(it.preco / ant) - 1:+.0%} sobre a tabela anterior ({formatar_brl(ant)})",
                 )
 
 
@@ -234,9 +233,7 @@ REGRAS_PADRAO: tuple[Regra, ...] = (
 )
 
 
-def conferir(
-    tabela: TabelaExtraida, ctx: Contexto | None = None, regras: Iterable[Regra] = REGRAS_PADRAO
-) -> None:
+def conferir(tabela: TabelaExtraida, ctx: Contexto | None = None, regras: Iterable[Regra] = REGRAS_PADRAO) -> None:
     ctx = ctx or Contexto()
     for regra in regras:
         regra.aplicar(tabela, ctx)

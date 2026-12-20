@@ -32,9 +32,7 @@ class Alerta(BaseModel):
     regra: str = Field(description="Identificador da regra que gerou o alerta, ex.: R03")
     mensagem: str
     severidade: Severidade = Severidade.REVISAR
-    sugestao: Decimal | None = Field(
-        default=None, description="Valor sugerido, quando a regra tem um palpite"
-    )
+    sugestao: Decimal | None = Field(default=None, description="Valor sugerido, quando a regra tem um palpite")
 
 
 class ItemPreco(BaseModel):
@@ -73,9 +71,7 @@ class Correcao(BaseModel):
     """Errata ou nota do fornecedor, já estruturada (o motor de extração faz a interpretação do texto)."""
 
     codigo: str
-    variacao_contem: str = Field(
-        default="", description="Trecho da variação afetada; vazio = todas do código"
-    )
+    variacao_contem: str = Field(default="", description="Trecho da variação afetada; vazio = todas do código")
     tipo: TipoCorrecao
     preco: Decimal | None = None
     data: date | None = None

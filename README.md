@@ -14,11 +14,18 @@ tabela-precos extrair tabela.pdf saida.xlsx --motor claude        # caminho B co
 tabela-precos extrair tabela.pdf saida.xlsx --caminho imagem --visao gemini   # caminho A
 ```
 
+## Benchmark de motores (método Omni)
+```bash
+tabela-precos benchmark --concorrentes heuristica:texto,claude:texto,claude:imagem
+```
+Detalhes em [docs/benchmark.md](docs/benchmark.md).
+
 ## Arquitetura (hexagonal, ver `docs/`)
 ```
 src/tabela_precos/
   domain/        modelos, leitura de preço BR, erratas, regras R01–R08, roteamento (sem dependências externas)
   application/   portas (LeitorDePdf, Estruturador, ExtratorDireto) e pipeline
+  benchmark/     avaliação (método Omni), executor dos concorrentes e relatório
   adapters/      pdfplumber, heurística, LLMs (Claude, Gemini, OpenAI/Grok/DeepSeek), planilha xlsx
 config/motores.yaml   modelos e preços por motor
 dados/testes/         PDFs de teste, gabaritos, avaliador (método Omni) e plano de teste

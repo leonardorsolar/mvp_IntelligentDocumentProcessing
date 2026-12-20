@@ -36,7 +36,7 @@ addopts = "-q"
 omit = ["*/_legado/*"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py312"
 src = ["src", "tests"]
 extend-exclude = ["src/tabela_precos/adapters/heuristica/_legado", "prototipo", "bpmn", "dados"]

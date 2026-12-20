@@ -7,3 +7,4 @@ __pycache__/
 *.egg-info/
 dados/testes/privado/
 *_extraida.xlsx
+resultados/

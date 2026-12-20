@@ -28,9 +28,7 @@ def aplicar_correcoes(tabela: TabelaExtraida) -> list[Correcao]:
                 case TipoCorrecao.NOVO_PRECO:
                     anterior = it.preco
                     it.preco = c.preco
-                    it.observacao = _juntar(
-                        it.observacao, f"errata do fornecedor: impresso {formatar_brl(anterior)}"
-                    )
+                    it.observacao = _juntar(it.observacao, f"errata do fornecedor: impresso {formatar_brl(anterior)}")
                     msg = f"Errata aplicada: {formatar_brl(anterior)} → {formatar_brl(c.preco)}"
                 case TipoCorrecao.SAI_DE_LINHA:
                     it.status, it.valido_ate = Status.SAI_DE_LINHA, c.data
