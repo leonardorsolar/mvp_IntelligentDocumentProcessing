@@ -40,6 +40,9 @@ class Avaliacao:
     extraidas: int = 0
     sem_revisao: int = 0
     erros_silenciosos: int = 0
+    erros_produto: int = 0
+    erros_variacao: int = 0
+    erros_preco: int = 0
     detalhes: list[str] = field(default_factory=list)
 
     @property
@@ -66,6 +69,9 @@ class Avaliacao:
             "extraidas",
             "sem_revisao",
             "erros_silenciosos",
+            "erros_produto",
+            "erros_variacao",
+            "erros_preco",
         ):
             setattr(self, nome, getattr(self, nome) + getattr(outra, nome))
 
@@ -124,10 +130,13 @@ def avaliar(gabarito: list[Linha], extraidas: list[Linha]) -> Avaliacao:
         difs = []
         if norm(e.produto) != norm(g.produto):
             difs.append(f"produto '{e.produto}' ≠ '{g.produto}'")
+            r.erros_produto += 1
         if norm(e.variacao) != norm(g.variacao):
             difs.append(f"variação '{e.variacao}' ≠ '{g.variacao}'")
+            r.erros_variacao += 1
         if e.preco != g.preco:
             difs.append(f"preço {e.preco} ≠ {g.preco}")
+            r.erros_preco += 1
         r.campos_errados += len(difs)
         if g.revisar:
             r.revisar_pegos += e.revisar

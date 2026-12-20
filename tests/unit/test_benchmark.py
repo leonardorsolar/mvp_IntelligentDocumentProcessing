@@ -25,6 +25,7 @@ def test_metodo_omni_conta_campos_divergentes() -> None:
     assert r.acerto == 1 - 1 / 9
     assert (r.revisar_pegos, r.revisar_gabarito) == (1, 1)
     assert r.erros_silenciosos == 1  # o 21,00 errado saiu sem revisão
+    assert (r.erros_preco, r.erros_variacao, r.erros_produto) == (1, 0, 0)
     assert r.stp == 2 / 3
 
 

@@ -17,8 +17,9 @@ def _pct(v: float) -> str:
 def tabela_markdown(resultados: list[ResultadoConcorrente]) -> str:
     linhas = [
         "| Concorrente | Acerto (dev) | Acerto (prova) | Faltando / a mais | Armadilhas sinalizadas "
-        "| Sem revisão (STP) | Erros silenciosos | US$ / página | s / página | Falhas |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| Sem revisão (STP) | Erros silenciosos | Erros de preço | Erros de produto / variação "
+        "| US$ / página | s / página | Falhas |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
 
     def acerto(a: Avaliacao) -> str:
@@ -29,7 +30,8 @@ def tabela_markdown(resultados: list[ResultadoConcorrente]) -> str:
         linhas.append(
             f"| {r.concorrente} | {acerto(dev)} | {acerto(prova)} "
             f"| {t.faltando} / {t.a_mais} | {t.revisar_pegos}/{t.revisar_gabarito} | {_pct(t.stp)} "
-            f"| {t.erros_silenciosos} | {r.custo_por_pagina:.4f} | {r.segundos_por_pagina:.2f} | {r.falhas} |"
+            f"| {t.erros_silenciosos} | {t.erros_preco} | {t.erros_produto} / {t.erros_variacao} "
+            f"| {r.custo_por_pagina:.4f} | {r.segundos_por_pagina:.2f} | {r.falhas} |"
         )
     return "\n".join(linhas)
 
@@ -80,6 +82,7 @@ def gravar(resultados: list[ResultadoConcorrente], pasta: Path) -> Path:
                 "alertas_total",
                 "stp",
                 "erros_silenciosos",
+                "erros_preco",
                 "custo_usd",
                 "segundos",
                 "erro",
@@ -100,6 +103,7 @@ def gravar(resultados: list[ResultadoConcorrente], pasta: Path) -> Path:
                         av.revisar_gabarito if av else "",
                         f"{av.stp:.4f}" if av else "",
                         av.erros_silenciosos if av else "",
+                        av.erros_preco if av else "",
                         f"{c.custo_usd:.6f}",
                         f"{c.segundos:.2f}",
                         c.erro,
