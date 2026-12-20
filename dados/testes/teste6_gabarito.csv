@@ -1,0 +1,6 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+PA-60A,Basalto,60x60 · Acetinado,189.90,ativo,preço por m²,nao
+PA-60P,Basalto,60x60 · Polido,214.90,ativo,preço por m²,nao
+PA-12A,Basalto,60x120 · Acetinado,259.90,ativo,preço por m²,nao
+PA-20N,Areia,20x120 · Natural,149.50,ativo,preço por m²,nao
+PA-90N,Areia,90x90 · Natural,,sob consulta,lançamento sem preço,sim

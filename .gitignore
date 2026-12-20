@@ -5,3 +5,5 @@ __pycache__/
 .coverage
 .env
 *.egg-info/
+dados/testes/privado/
+*_extraida.xlsx

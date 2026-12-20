@@ -1,0 +1,35 @@
+# Motores de extração. Preços em US$ por milhão de tokens: confira na página de preços de cada
+# provedor antes do benchmark (mudam com frequência). Chaves de API ficam no .env, nunca aqui.
+motores:
+  heuristica:
+    tipo: heuristica
+  claude:
+    tipo: claude
+    modelo: claude-opus-5-5
+    preco: {entrada: 4.00, saida: 20.00}
+  claude-sonnet:
+    tipo: claude
+    modelo: claude-sonnet-5-5
+    preco: {entrada: 2.00, saida: 10.00}
+  gemini:
+    tipo: gemini
+    modelo: gemini-2.5-pro        # conferir o modelo atual no Google AI Studio
+    preco: {entrada: 1.25, saida: 10.00}
+  openai:
+    tipo: openai_compativel
+    modelo: gpt-5.5               # conferir o modelo e o preço atuais
+    variavel_chave: OPENAI_API_KEY
+    preco: {entrada: 1.25, saida: 10.00}
+  grok:
+    tipo: openai_compativel
+    modelo: grok-4                # conferir o modelo atual
+    base_url: https://api.x.ai/v1
+    variavel_chave: XAI_API_KEY
+    preco: {entrada: 3.00, saida: 15.00}
+  deepseek:
+    tipo: openai_compativel
+    modelo: deepseek-chat         # conferir o modelo atual
+    base_url: https://api.deepseek.com
+    variavel_chave: DEEPSEEK_API_KEY
+    json_schema_estrito: false    # DeepSeek aceita só modo JSON simples
+    preco: {entrada: 0.28, saida: 0.42}

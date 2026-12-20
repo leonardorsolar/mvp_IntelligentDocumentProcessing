@@ -1,0 +1,12 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+SA-1001,Almofada Trama,Areia · 45x45,189.90,ativo,,nao
+SA-1001,Almofada Trama,Areia · 60x60,239.90,ativo,,nao
+SA-1001,Almofada Trama,Grafite · 45x45,189.90,ativo,,nao
+SA-1001,Almofada Trama,Grafite · 60x60,239.90,ativo,,nao
+SA-1002,Manta Tricô,Off-white · 130x170,349.00,ativo,,nao
+SA-1002,Manta Tricô,Terracota · 130x170,349.00,ativo,,nao
+SA-1003,Cortina Linho,"Natural · 2,00x2,50",899.00,ativo,,nao
+SA-1003,Cortina Linho,"Natural · 3,00x2,50",1249.00,ativo,,nao
+SA-1003,Cortina Linho,"Cinza · 2,00x2,50",,indisponível,esgotado,nao
+SA-1004,Jogo Americano (4 un.),Mostarda · Único,159.50,ativo,,nao
+SA-1004,Jogo Americano (4 un.),Verde · Único,159.50,ativo,,nao

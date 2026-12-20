@@ -58,3 +58,9 @@ def test_texto_invalido_gera_alerta(texto: str) -> None:
 def test_formatar_brl() -> None:
     assert formatar_brl(Decimal("13890")) == "R$ 13.890,00"
     assert formatar_brl(None) == "—"
+
+
+def test_dois_precos_na_mesma_celula_usa_o_ultimo_e_alerta() -> None:
+    leitura = ler_preco("R$ 1.650,00 R$ 1.390,00")  # ALE-65: preço cheio riscado + promocional
+    assert leitura.valor == Decimal("1390.00")
+    assert [a.regra for a in leitura.alertas] == ["P04"]

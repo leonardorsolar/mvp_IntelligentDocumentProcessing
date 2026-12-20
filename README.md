@@ -1,4 +1,35 @@
-# Protótipo: tabela de preços em PDF → planilha conferível
+# Tabelas de preço em PDF → planilha conferível (IDP com revisão humana)
+
+Lê a tabela de preços do fornecedor em PDF e gera uma planilha com **produto, variação e preço**.
+As linhas que precisam de conferência humana vão para a aba Revisão, com o motivo.
+
+## Uso
+```bash
+pip install -e ".[dev]"            # núcleo + testes
+pip install -e ".[llm]"            # SDKs oficiais: anthropic, google-genai, openai
+cp .env.example .env               # chaves de API (nunca versionar)
+
+tabela-precos extrair tabela.pdf saida.xlsx                       # heurística, custo zero
+tabela-precos extrair tabela.pdf saida.xlsx --motor claude        # caminho B com LLM de texto
+tabela-precos extrair tabela.pdf saida.xlsx --caminho imagem --visao gemini   # caminho A
+```
+
+## Arquitetura (hexagonal, ver `docs/`)
+```
+src/tabela_precos/
+  domain/        modelos, leitura de preço BR, erratas, regras R01–R08, roteamento (sem dependências externas)
+  application/   portas (LeitorDePdf, Estruturador, ExtratorDireto) e pipeline
+  adapters/      pdfplumber, heurística, LLMs (Claude, Gemini, OpenAI/Grok/DeepSeek), planilha xlsx
+config/motores.yaml   modelos e preços por motor
+dados/testes/         PDFs de teste, gabaritos, avaliador (método Omni) e plano de teste
+```
+
+## Qualidade
+`pytest` (unitários + integração), `ruff`, `mypy --strict`.
+
+---
+
+## Protótipo v1 (histórico, pasta `prototipo/`)
 
 Lê a tabela de preços do fornecedor (PDF) e gera `xlsx` com **produto, variação e preço**,
 marcando em amarelo/vermelho as linhas que precisam de conferência humana e o motivo.

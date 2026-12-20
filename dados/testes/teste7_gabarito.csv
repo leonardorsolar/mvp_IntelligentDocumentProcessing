@@ -1,0 +1,7 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+CN-1,Colchão Nuvem Classic,Solteiro 88x188,1701.00,ativo,tabela 1890.00 com 10% de desconto,nao
+CN-1,Colchão Nuvem Classic,Casal 138x188,2241.00,ativo,tabela 2490.00 com 10% de desconto,nao
+CN-1,Colchão Nuvem Classic,Queen 158x198,2691.00,ativo,tabela 2990.00 com 10% de desconto,nao
+CN-2,Colchão Nuvem Pocket,Casal 138x188,3051.50,ativo,tabela 3590.00 com 15% de desconto,nao
+CN-2,Colchão Nuvem Pocket,Queen 158x198,3561.50,ativo,tabela 4190.00 com 15% de desconto,nao
+CN-2,Colchão Nuvem Pocket,King 193x203,4496.50,ativo,tabela 5290.00 com 15% de desconto,nao

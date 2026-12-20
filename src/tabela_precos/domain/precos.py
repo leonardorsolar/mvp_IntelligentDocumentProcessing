@@ -13,6 +13,7 @@ _INDISPONIVEL = re.compile(r"^(?:—|–|-|n/?d|x|esgotad[oa]|indispon[ií]vel|f
 _COM_CENTAVOS = re.compile(r"(\d{1,3}(?:[.\s]\d{3})*|\d+)[.,](\d{2})")
 _SEM_CENTAVOS_MILHAR = re.compile(r"\d{1,3}(?:\.\d{3})+")
 _INTEIRO = re.compile(r"\d+")
+_VARIOS = re.compile(r"\d{1,3}(?:\.\d{3})*,\d{2}")
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,17 @@ def ler_preco(texto: str) -> LeituraPreco:
                 Alerta(
                     regra="P02", mensagem=f"Preço impresso sem centavos ('{bruto}'): conferir se é R$ {t},00"
                 )
+            ],
+        )
+    if len(varios := _VARIOS.findall(t)) > 1:
+        ultimo = ler_preco(varios[-1])
+        return LeituraPreco(
+            ultimo.valor,
+            alertas=[
+                *ultimo.alertas,
+                Alerta(
+                    regra="P04", mensagem=f"Mais de um preço impresso ('{bruto}'): usado o último, conferir"
+                ),
             ],
         )
     if _INTEIRO.fullmatch(t):

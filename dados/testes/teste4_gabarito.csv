@@ -1,0 +1,9 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+OR-01,Cadeira Orla,Assento palha,890.00,ativo,,nao
+OR-01,Cadeira Orla,Assento estofado,960.00,ativo,,nao
+OR-02,Cadeira Orla com braço,Assento palha,1120.00,ativo,,nao
+OR-02,Cadeira Orla com braço,Assento estofado,1195.00,ativo,,nao
+OR-05,Banco Orla,"1,20 m",1480.00,ativo,,nao
+OR-05,Banco Orla,"1,60 m",1790.00,ativo,,nao
+OR-09,Poltrona Orla,Tecido linho,2340.00,ativo,,nao
+OR-09,Poltrona Orla,Couro natural,,sob consulta,pedir cotação,sim

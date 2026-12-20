@@ -1,0 +1,16 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+LF-10,Pendente Cúpula P,Latão escovado,420.00,ativo,,nao
+LF-10,Pendente Cúpula P,Preto fosco,380.00,ativo,,nao
+LF-10,Pendente Cúpula P,Branco,380.00,ativo,,nao
+LF-11,Pendente Cúpula G,Latão escovado,610.00,ativo,,nao
+LF-11,Pendente Cúpula G,Preto fosco,560.00,ativo,,nao
+LF-11,Pendente Cúpula G,Branco,56.00,ativo,"provável 560,00 (fora do padrão da linha)",sim
+LF-20,Arandela Disco,Latão escovado,295.00,ativo,,nao
+LF-20,Arandela Disco,Preto fosco,260.00,ativo,,nao
+LF-20,Arandela Disco,Branco,260.00,ativo,,nao
+LF-30,Abajur Cone,Latão escovado,,indisponível,—,nao
+LF-30,Abajur Cone,Preto fosco,340.00,ativo,,nao
+LF-30,Abajur Cone,Branco,340.00,ativo,,nao
+LF-40,Coluna Haste,Latão escovado,1180.00,ativo,,nao
+LF-40,Coluna Haste,Preto fosco,990.00,ativo,,nao
+LF-40,Coluna Haste,Branco,990.00,ativo,,nao

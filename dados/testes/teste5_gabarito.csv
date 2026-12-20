@@ -1,0 +1,9 @@
+codigo,produto,variacao,preco,status,observacao,deve_revisar
+UP-101,Jogo de facas,Inox · 5 peças,349.90,ativo,unidade: cj,nao
+UP-102,Tábua de corte,Teca · 40x25,129.00,ativo,unidade: un,nao
+UP-103,Tábua de corte,Teca · 50x30,169.00,ativo,unidade: un,nao
+UP-201,Prato raso,Porcelana branca,238.80,ativo,unidade: cx 6,nao
+UP-202,Taça de vinho,Cristal 450 ml,312.00,ativo,unidade: cx 6,nao
+UP-203,Sousplat,Rattan natural,59.90,ativo,unidade: un,nao
+UP-301,Toalha de banho,Algodão egípcio · Branca,149.00,ativo,unidade: un,nao
+UP-301,Toalha de banho,Algodão egípcio · Cinza,149.00,ativo,unidade: un,nao
